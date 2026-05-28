@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanessa Ginette G. ZANNOU | Journaliste & Présentatrice</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --rose-principal: #d6336c;
+            --rose-fonce: #a61e4d;
+            --rose-clair: #f8d7e4;
+            --rose-pale: #fff0f5;
+            --rose-magenta: #c2185b;
+            --blanc: #ffffff;
+            --gris-tres-clair: #fdf2f8;
+            --gris-clair: #f1e6eb;
+            --gris: #6c5b63;
+            --gris-fonce: #3d2c33;
+            --noir-doux: #2d1e24;
+            --shadow-sm: 0 4px 12px rgba(214, 51, 108, 0.1);
+            --shadow-md: 0 8px 28px rgba(166, 30, 77, 0.15);
+            --shadow-lg: 0 20px 50px rgba(166, 30, 77, 0.2);
+            --shadow-xl: 0 30px 70px rgba(166, 30, 77, 0.3);
+            --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+            --transition-lente: 0.55s cubic-bezier(0.25, 0.1, 0.25, 1);
+            --border-radius: 20px;
+            --border-radius-sm: 12px;
+            --border-radius-lg: 28px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+            background: var(--blanc);
+            color: var(--gris-fonce);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==================== PAGE LOADER ==================== */
+        #page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--rose-fonce);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+            pointer-events: all;
+        }
+
+        #page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-logo {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin-bottom: 25px;
+        }
+
+        .loader-cercle-exterieur {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-top-color: var(--blanc);
+            border-right-color: var(--rose-clair);
+            border-radius: 50%;
+            animation: rotationCercle 1.4s linear infinite;
+        }
+
+        .loader-cercle-interieur {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: calc(100% - 24px);
+            height: calc(100% - 24px);
+            border: 3px solid transparent;
+            border-bottom-color: var(--rose-pale);
+            border-left-color: var(--blanc);
+            border-radius: 50%;
+            animation: rotationCercleInverse 1s linear infinite;
+        }
+
+        .loader-initiales {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--blanc);
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+            animation: pulseInitiales 1.8s ease-in-out infinite;
+        }
+
+        @keyframes rotationCercle {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes rotationCercleInverse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        @keyframes pulseInitiales {
+            0%, 100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .loader-texte {
+            color: var(--blanc);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            animation: fadeLoaderTexte 2.2s ease-in-out infinite;
+            margin-top: 8px;
+        }
+
+        @keyframes fadeLoaderTexte {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .loader-barre-container {
+            width: 180px;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            margin-top: 25px;
+            overflow: hidden;
+        }
+
+        .loader-barre {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose-clair), var(--blanc), var(--rose-clair));
+            border-radius: 10px;
+            animation: progressionBarre 2.5s ease-in-out forwards;
+        }
+
+        @keyframes progressionBarre {
+            0% { width: 0%; }
+            40% { width: 45%; }
+            70% { width: 75%; }
+            100% { width: 100%; }
+        }
+
+        /* ==================== PARTICULES ROSES ==================== */
+        #particules-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.2;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all var(--transition);
+            padding: 18px 0;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(166, 30, 77, 0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 10px 0;
+            box-shadow: var(--shadow-lg);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--blanc);
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: color var(--transition);
+            z-index: 1001;
+        }
+        .nav-logo span {
+            color: var(--rose-clair);
+        }
+        .nav-logo:hover {
+            color: var(--rose-pale);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.85);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 10px 18px;
+            border-radius: 30px;
+            transition: all var(--transition);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            color: var(--blanc);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+            gap: 6px;
+            padding: 8px;
+        }
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: var(--blanc);
+            border-radius: 10px;
+            transition: all var(--transition);
+            display: block;
+        }
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 7px);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -7px);
+        }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4a0e2b 0%, #7b1e3f 30%, #a61e4d 60%, #7b1e3f 100%);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(248,215,228,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: flotter 14s ease-in-out infinite;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,240,245,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: flotter 16s ease-in-out infinite reverse;
+        }
+
+        @keyframes flotter {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            33% { transform: translate(25px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 25px) scale(0.95); }
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1300px;
+            width: 100%;
+            padding: 120px 30px 80px;
+            gap: 40px;
+        }
+
+        .hero-texte {
+            flex: 1;
+            color: var(--blanc);
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: var(--rose-clair);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-texte h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+        .hero-texte h1 .prenom {
+            display: block;
+            color: var(--rose-pale);
+            font-size: 2.8rem;
+        }
+        .hero-texte h1 .nom {
+            display: block;
+            font-size: 3.6rem;
+        }
+
+        .hero-texte .hero-titre {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--rose-clair);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .hero-texte .hero-description {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 520px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .hero-boutons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            white-space: nowrap;
+        }
+
+        .btn-primaire {
+            background: var(--blanc);
+            color: var(--rose-fonce);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+            font-weight: 700;
+        }
+        .btn-primaire:hover {
+            background: var(--rose-pale);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,255,255,0.35);
+        }
+
+        .btn-secondaire {
+            background: transparent;
+            color: var(--blanc);
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+        .btn-secondaire:hover {
+            border-color: var(--blanc);
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            flex: 0 0 400px;
+            position: relative;
+            animation: slideInRight 1s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            width: 360px;
+            height: 440px;
+            margin: 0 auto;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            border: 4px solid rgba(255,240,245,0.7);
+            transform: rotate(-1.5deg);
+            transition: transform var(--transition-lente);
+        }
+        .hero-image-wrapper:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .hero-image-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -10px;
+            background: var(--blanc);
+            color: var(--rose-fonce);
+            font-weight: 700;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            box-shadow: var(--shadow-lg);
+            z-index: 3;
+            animation: bounceBadge 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            animation: bounceScroll 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+        .scroll-indicator i {
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        @keyframes bounceScroll {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ==================== SECTIONS ==================== */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 90px 0;
+            background: var(--blanc);
+        }
+        .section-alt {
+            background: var(--gris-tres-clair);
+        }
+
+        .section .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header .section-badge {
+            display: inline-block;
+            background: rgba(214,51,108,0.08);
+            color: var(--rose-principal);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--rose-fonce);
+            margin-bottom: 10px;
+        }
+        .section-header .ligne-rose {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rose-principal), var(--rose-clair));
+            border-radius: 10px;
+            margin: 15px auto 0;
+        }
+
+        /* ==================== À PROPOS ==================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image-container {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .about-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            border-radius: var(--border-radius-lg);
+            transition: transform var(--transition-lente);
+        }
+        .about-image-container:hover img {
+            transform: scale(1.04);
+        }
+
+        .about-texte h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            color: var(--rose-fonce);
+            margin-bottom: 18px;
+        }
+        .about-texte p {
+            color: var(--gris);
+            margin-bottom: 16px;
+            font-size: 0.98rem;
+            line-height: 1.8;
+        }
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        .about-stat {
+            text-align: center;
+        }
+        .about-stat .stat-nombre {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--rose-principal);
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .about-stat .stat-label {
+            font-size: 0.8rem;
+            color: var(--gris);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==================== SERVICES ==================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background: var(--blanc);
+            border-radius: var(--border-radius);
+            padding: 35px 28px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(214,51,108,0.2);
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--rose-principal), var(--rose-fonce));
+            border-radius: 0 10px 10px 0;
+            transform: scaleY(0);
+            transition: transform var(--transition);
+        }
+        .service-card:hover::before {
+            transform: scaleY(1);
+        }
+        .service-card .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(214,51,108,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--rose-principal);
+            margin-bottom: 18px;
+            transition: all var(--transition);
+        }
+        .service-card:hover .icon {
+            background: var(--rose-principal);
+            color: var(--blanc);
+        }
+        .service-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--rose-fonce);
+            margin-bottom: 8px;
+        }
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--gris);
+            line-height: 1.7;
+        }
+
+        /* ==================== TIMELINE ==================== */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 23px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--rose-principal), var(--rose-fonce), var(--rose-principal));
+            border-radius: 10px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            padding-left: 30px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 13px;
+            top: 8px;
+            width: 18px;
+            height: 18px;
+            background: var(--rose-principal);
+            border: 4px solid var(--blanc);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 0 6px rgba(214,51,108,0.2);
+        }
+        .timeline-item .date {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--rose-principal);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .timeline-item h4 {
+            font-size: 1.15rem;
+            color: var(--rose-fonce);
+            margin: 4px 0;
+            font-weight: 600;
+        }
+        .timeline-item p {
+            font-size: 0.9rem;
+            color: var(--gris);
+        }
+
+        /* ==================== GALERIE ==================== */
+        .galerie-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .galerie-item {
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+        .galerie-item:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-lg);
+        }
+        .galerie-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform var(--transition-lente);
+        }
+        .galerie-item:hover img {
+            transform: scale(1.1);
+        }
+        .galerie-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(166,30,77,0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition);
+            color: var(--blanc);
+            font-size: 1.5rem;
+        }
+        .galerie-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* ==================== CONTACT ==================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            background: var(--blanc);
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+        .contact-info-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(5px);
+        }
+        .contact-info-item .icon-contact {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(214,51,108,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--rose-principal);
+            flex-shrink: 0;
+        }
+        .contact-info-item span {
+            font-size: 0.9rem;
+            color: var(--gris-fonce);
+            font-weight: 500;
+        }
+
+        .contact-form {
+            background: var(--blanc);
+            padding: 35px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            border: 2px solid var(--gris-clair);
+            border-radius: var(--border-radius-sm);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: all var(--transition);
+            background: var(--rose-pale);
+            resize: vertical;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--rose-principal);
+            box-shadow: 0 0 0 4px rgba(214,51,108,0.1);
+            background: var(--blanc);
+        }
+        .contact-form button {
+            width: 100%;
+            padding: 16px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--rose-principal), var(--rose-fonce));
+            color: var(--blanc);
+            border: none;
+            font-weight: 600;
+        }
+        .contact-form button:hover {
+            background: linear-gradient(135deg, var(--rose-magenta), var(--rose-principal));
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(214,51,108,0.4);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--rose-fonce);
+            color: rgba(255,255,255,0.85);
+            padding: 50px 0 25px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        footer .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--blanc);
+            margin-bottom: 10px;
+        }
+        footer .footer-logo span {
+            color: var(--rose-clair);
+        }
+        footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 20px 0;
+        }
+        footer .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanc);
+            font-size: 1.1rem;
+            transition: all var(--transition);
+            text-decoration: none;
+        }
+        footer .social-links a:hover {
+            background: var(--blanc);
+            color: var(--rose-fonce);
+            transform: translateY(-5px);
+        }
+        footer .copyright {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 15px;
+        }
+
+        /* ==================== BOUTON RETOUR HAUT ==================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--rose-principal);
+            color: var(--blanc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top:hover {
+            background: var(--rose-fonce);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(214,51,108,0.5);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .hero .container {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 140px;
+                gap: 30px;
+            }
+            .hero-texte h1 {
+                font-size: 2.6rem;
+            }
+            .hero-texte h1 .prenom {
+                font-size: 2rem;
+            }
+            .hero-texte h1 .nom {
+                font-size: 2.6rem;
+            }
+            .hero-texte .hero-description {
+                max-width: 100%;
+                margin: 0 auto 25px;
+            }
+            .hero-boutons {
+                justify-content: center;
+            }
+            .hero-image {
+                flex: 0 0 auto;
+                width: 260px;
+            }
+            .hero-image-wrapper {
+                width: 240px;
+                height: 300px;
+            }
+            .hero-image-badge {
+                bottom: -15px;
+                right: 0;
+                font-size: 0.7rem;
+                padding: 8px 16px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .galerie-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(166,30,77,0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 20px;
+                transition: right var(--transition-lente);
+                z-index: 1000;
+                box-shadow: var(--shadow-xl);
+            }
+            .nav-menu.active {
+                right: 0;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-texte h1 {
+                font-size: 2rem;
+            }
+            .hero-texte h1 .prenom {
+                font-size: 1.5rem;
+            }
+            .hero-texte h1 .nom {
+                font-size: 2rem;
+            }
+            .hero-image-wrapper {
+                width: 200px;
+                height: 260px;
+            }
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            .galerie-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.85rem;
+            }
+            .about-stats {
+                gap: 15px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline {
+                padding-left: 30px;
+            }
+            .timeline::before {
+                left: 14px;
+            }
+            .timeline-item::before {
+                left: 3px;
+                width: 14px;
+                height: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="page-loader">
+        <div class="loader-logo">
+            <div class="loader-cercle-exterieur"></div>
+            <div class="loader-cercle-interieur"></div>
+            <span class="loader-initiales">VZ</span>
+        </div>
+        <p class="loader-texte">Vanessa ZANNOU</p>
+        <div class="loader-barre-container">
+            <div class="loader-barre"></div>
+        </div>
+    </div>
+
+    <!-- PARTICULES BACKGROUND -->
+    <canvas id="particules-bg"></canvas>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#accueil" class="nav-logo">Vanessa <span>Z.</span></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#accueil" class="active">Accueil</a></li>
+                <li><a href="#a-propos">À propos</a></li>
+                <li><a href="#services">Expertises</a></li>
+                <li><a href="#parcours">Parcours</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-texte">
+                <span class="hero-badge">🇧🇯 Bénin • Journalisme & Médias</span>
+                <h1>
+                    <span class="prenom">Vanessa Ginette G.</span>
+                    <span class="nom">ZANNOU</span>
+                </h1>
+                <p class="hero-titre">Présentatrice TV & Animatrice Radio</p>
+                <p class="hero-description">
+                    Visage familier de l'actualité rurale au Bénin, je suis journaliste-présentatrice
+                    pour <strong>LE RURAL</strong> et animatrice à <strong>Radio Univers Bénin</strong>.
+                    Membre engagée de la <strong>JCI U Cotonou Lumière</strong>, je mets ma voix au service
+                    de l'information et du leadership citoyen.
+                </p>
+                <div class="hero-boutons">
+                    <a href="#contact" class="btn btn-primaire">
+                        <i class="fas fa-paper-plane"></i> Me contacter
+                    </a>
+                    <a href="#a-propos" class="btn btn-secondaire">
+                        <i class="fas fa-user-circle"></i> Découvrir mon profil
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <img src="pha.jpg" alt="Vanessa Zannou - Portrait professionnel" onerror="this.style.background='linear-gradient(135deg, #a61e4d, #d6336c)'; this.style.minHeight='440px';">
+                </div>
+                <div class="hero-image-badge">
+                    <i class="fas fa-microphone-alt"></i> À l'antenne
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('a-propos').scrollIntoView({behavior:'smooth'});">
+            <span>DÉCOUVRIR</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section class="section" id="a-propos">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Qui suis-je ?</span>
+                <h2>Vanessa Ginette G. ZANNOU</h2>
+                <div class="ligne-rose"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-image-container" data-aos="fade-right" data-aos-delay="200">
+                    <img src="phb.jpg" alt="Vanessa Zannou en studio" onerror="this.style.background='linear-gradient(135deg, #f8d7e4, #f1e6eb)'; this.style.minHeight='400px'; this.style.display='block';">
+                </div>
+                <div class="about-texte" data-aos="fade-left" data-aos-delay="300">
+                    <h3>Une voix qui porte, un engagement qui inspire</h3>
+                    <p>
+                        Passionnée par les médias et le développement communautaire, j'ai fait de la communication
+                        mon métier. Diplômée et formée aux techniques de l'information, je suis aujourd'hui
+                        <strong>présentatrice du journal télévisé de LE RURAL</strong>, média de référence sur
+                        l'actualité agricole et rurale au Bénin.
+                    </p>
+                    <p>
+                        Mon parcours m'a également conduite à animer des émissions sur <strong>Radio Univers Bénin</strong>,
+                        où j'affine mon art de l'interview et du débat. En parallèle, je suis fière d'être membre
+                        active de la <strong>Jeune Chambre Internationale (JCI) U Cotonou Lumière</strong>, une
+                        organisation qui promeut le leadership des jeunes pour des changements positifs.
+                    </p>
+                    <p>
+                        Mon ambition : utiliser les médias comme levier d'éducation, d'émancipation et de
+                        transformation sociale, en donnant la parole à celles et ceux qui construisent le Bénin de demain.
+                    </p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <span class="stat-nombre">3+</span>
+                            <span class="stat-label">Ans d'antenne</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="stat-nombre">500+</span>
+                            <span class="stat-label">Émissions & JT</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="stat-nombre">2</span>
+                            <span class="stat-label">Médias partenaires</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERTISES -->
+    <section class="section section-alt" id="services">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Mes forces</span>
+                <h2>Domaines d'Expertise</h2>
+                <div class="ligne-rose"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon"><i class="fas fa-tv"></i></div>
+                    <h4>Présentation TV</h4>
+                    <p>Présentation de journaux télévisés, interviews et reportages pour une information claire, dynamique et professionnelle.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon"><i class="fas fa-broadcast-tower"></i></div>
+                    <h4>Animation Radio</h4>
+                    <p>Conduite d'émissions en direct, débats et chroniques sur Radio Univers Bénin, avec une proximité unique avec les auditeurs.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon"><i class="fas fa-microphone-alt"></i></div>
+                    <h4>Art Oratoire</h4>
+                    <p>Maîtrise de la prise de parole en public, modération de panels et formations en communication verbale.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <h4>Engagement Citoyen</h4>
+                    <p>Membre active de la JCI, projets de développement local, sensibilisation et plaidoyer pour la jeunesse.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="icon"><i class="fas fa-leaf"></i></div>
+                    <h4>Journalisme Rural</h4>
+                    <p>Spécialisation dans les questions agricoles et rurales, mise en lumière des acteurs du monde paysan béninois.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h4>Leadership Féminin</h4>
+                    <p>Modèle pour les jeunes femmes, participation à des initiatives d'autonomisation et de mentorat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section class="section" id="parcours">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Mon chemin</span>
+                <h2>Parcours & Expériences</h2>
+                <div class="ligne-rose"></div>
+            </div>
+            <div class="timeline" data-aos="fade-up" data-aos-delay="200">
+                <div class="timeline-item">
+                    <span class="date">2024 - Aujourd'hui</span>
+                    <h4>Présentatrice TV - LE RURAL</h4>
+                    <p>Présentation régulière du journal télévisé, couverture de l'actualité rurale et agricole, interviews de personnalités du secteur.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="date">2024</span>
+                    <h4>Membre active - JCI U Cotonou Lumière</h4>
+                    <p>Engagement dans des projets de développement local, formation au leadership et participation à des actions communautaires.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="date">2022 - 2024</span>
+                    <h4>Animatrice Radio - Radio Univers Bénin</h4>
+                    <p>Animation d'émissions en direct, gestion des interventions d'auditeurs, production de contenus radiophoniques variés.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="date">2021 - 2022</span>
+                    <h4>Formation en Journalisme</h4>
+                    <p>Acquisition des compétences fondamentales en collecte, traitement et diffusion de l'information.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="date">Depuis 2019</span>
+                    <h4>Débuts dans les médias</h4>
+                    <p>Premières expériences en tant que voix off, collaboratrice pour des médias locaux, développement d'un réseau professionnel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section class="section section-alt" id="galerie">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Médias</span>
+                <h2>Galerie Photos</h2>
+                <div class="ligne-rose"></div>
+            </div>
+            <div class="galerie-grid">
+                <div class="galerie-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="phc.jpg" alt="Vanessa Zannou - Studio TV" onerror="this.style.background='#f8d7e4'; this.style.minHeight='200px';">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galerie-item" data-aos="zoom-in" data-aos-delay="150">
+                    <img src="phd.jpg" alt="Vanessa Zannou - Événement" onerror="this.style.background='#f8d7e4'; this.style.minHeight='200px';">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galerie-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="phe.jpg" alt="Vanessa Zannou - Reportage" onerror="this.style.background='#f8d7e4'; this.style.minHeight='200px';">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galerie-item" data-aos="zoom-in" data-aos-delay="250">
+                    <img src="phf.jpg" alt="Vanessa Zannou - Engagement JCI" onerror="this.style.background='#f8d7e4'; this.style.minHeight='200px';">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galerie-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="pha.jpg" alt="Vanessa Zannou - Portrait" onerror="this.style.background='#f8d7e4'; this.style.minHeight='200px';">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galerie-item" data-aos="zoom-in" data-aos-delay="350">
+                    <img src="phb.jpg" alt="Vanessa Zannou - Radio" onerror="this.style.background='#f8d7e4'; this.style.minHeight='200px';">
+                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Échangeons</span>
+                <h2>Contactez Vanessa</h2>
+                <div class="ligne-rose"></div>
+                <p style="color:var(--gris); margin-top:10px;">Pour une collaboration, une interview ou un projet média, écrivez-moi.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info" data-aos="fade-right" data-aos-delay="200">
+                    <div class="contact-info-item">
+                        <div class="icon-contact"><i class="fas fa-map-marker-alt"></i></div>
+                        <span>Cotonou, République du Bénin 🇧🇯</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon-contact"><i class="fas fa-envelope"></i></div>
+                        <span>vanessazannou.pro@gmail.com</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon-contact"><i class="fas fa-phone"></i></div>
+                        <span>+229 XX XX XX XX</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon-contact"><i class="fab fa-facebook-f"></i></div>
+                        <span>facebook.com/VanessaAuthentique</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon-contact"><i class="fab fa-instagram"></i></div>
+                        <span>@vanessa_zannou</span>
+                    </div>
+                </div>
+                <div class="contact-form" data-aos="fade-left" data-aos-delay="300">
+                    <form id="formContact">
+                        <input type="text" placeholder="Votre nom complet" required>
+                        <input type="email" placeholder="Votre adresse email" required>
+                        <input type="text" placeholder="Objet de votre message">
+                        <textarea rows="5" placeholder="Votre message..." required></textarea>
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i> Envoyer le message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Vanessa <span>Z.</span></div>
+            <p>Journaliste • Présentatrice • Leader citoyenne</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/VanessaAuthentique" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" title="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">&copy; 2026 Vanessa Ginette G. ZANNOU. Tous droits réservés. Conçu avec passion 🇧🇯</p>
+        </div>
+    </footer>
+
+    <!-- BOUTON RETOUR HAUT -->
+    <div class="back-to-top" id="backToTop" title="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 60,
+            delay: 100,
+        });
+
+        // PAGE LOADER
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('page-loader');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                setTimeout(() => {
+                    if (loader.parentNode) loader.style.display = 'none';
+                }, 800);
+            }, 2000);
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            const loader = document.getElementById('page-loader');
+            setTimeout(() => {
+                if (loader && !loader.classList.contains('hidden')) {
+                    loader.classList.add('hidden');
+                    setTimeout(() => {
+                        if (loader.parentNode) loader.style.display = 'none';
+                    }, 800);
+                }
+            }, 4000);
+        });
+
+        // NAVIGATION SCROLL
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            const scrollY = window.scrollY;
+            if (scrollY > 80) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+            if (scrollY > 600) backToTop.classList.add('visible');
+            else backToTop.classList.remove('visible');
+            updateActiveNavLink();
+        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // MENU MOBILE
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = navMenu.querySelectorAll('a');
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ACTIVE LINK UPDATE
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 120;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                if (scrollPos >= top && scrollPos < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+                    });
+                }
+            });
+            if (window.scrollY < 100) {
+                navLinks.forEach(link => link.classList.remove('active'));
+                const accueilLink = navMenu.querySelector('a[href="#accueil"]');
+                if (accueilLink) accueilLink.classList.add('active');
+            }
+        }
+
+        // FORMULAIRE
+        const formContact = document.getElementById('formContact');
+        if (formContact) {
+            formContact.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const btn = formContact.querySelector('button');
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> Message envoyé !';
+                btn.style.background = 'linear-gradient(135deg, #2ecc71, #27ae60)';
+                btn.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = '';
+                    btn.style.pointerEvents = '';
+                    formContact.reset();
+                }, 3000);
+            });
+        }
+
+        // PARTICULES BACKGROUND
+        const canvas = document.getElementById('particules-bg');
+        const ctx = canvas.getContext('2d');
+        let particules = [];
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        class Particule {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.2 + 0.6;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.4 + 0.1;
+                this.color = `rgba(214,51,108,${this.opacity})`;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < -10 || this.x > canvas.width+10 || this.y < -10 || this.y > canvas.height+10) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+        function initParticules() {
+            resizeCanvas();
+            particules = [];
+            const nb = Math.min(Math.floor((canvas.width*canvas.height)/14000), 70);
+            for (let i=0; i<nb; i++) particules.push(new Particule());
+        }
+        function animateParticules() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            particules.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticules);
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            particules.forEach(p => p.reset());
+        });
+        initParticules();
+        animateParticules();
+
+        // GALERIE LIGHTBOX
+        document.querySelectorAll('.galerie-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                if (img && img.src && !img.src.includes('placeholder')) {
+                    const overlay = document.createElement('div');
+                    overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:99999;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-direction:column;';
+                    const imgClone = document.createElement('img');
+                    imgClone.src = img.src;
+                    imgClone.style.cssText = 'max-width:85%;max-height:80vh;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,0.5);border:3px solid rgba(214,51,108,0.6);';
+                    const closeText = document.createElement('p');
+                    closeText.textContent = '✕ Fermer';
+                    closeText.style.cssText = 'color:#fff;margin-top:20px;font-size:1rem;font-family:Poppins;opacity:0.8;cursor:pointer;';
+                    overlay.appendChild(imgClone);
+                    overlay.appendChild(closeText);
+                    overlay.addEventListener('click', () => overlay.remove());
+                    document.body.appendChild(overlay);
+                }
+            });
+        });
+
+        console.log('%c🌸 Site Vanessa Zannou prêt ! %cÉlégance Rose %c🎀',
+            'font-size:1.2rem;color:#d6336c;',
+            'color:#a61e4d;font-weight:bold;',
+            'font-size:1.5rem;');
+    </script>
+</body>
+</html>
